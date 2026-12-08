@@ -537,6 +537,147 @@
   font-size: 1.05rem;
 }
 
+/* ---------- how to: answering a poll ---------- */
+
+/* the title above ends in a divider, so the band keeps a little distance from it */
+.howto {
+  margin-top: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.step svg {
+  color: var(--pink);
+}
+
+.howtoGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  --ring: 3.25rem;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--ring) minmax(0, 1fr);
+  column-gap: 1.25rem;
+  padding-bottom: 1.9rem;
+}
+
+.steps li:last-child {
+  padding-bottom: 0;
+}
+
+/* a thread from each number down to the next one */
+.steps li:not(:last-child)::before {
+  position: absolute;
+  top: var(--ring);
+  bottom: 0;
+  left: calc(var(--ring) / 2);
+  border-left: 1.5px dashed var(--petal);
+  content: "";
+}
+
+.stepNumber {
+  display: grid;
+  width: var(--ring);
+  height: var(--ring);
+  place-items: center;
+  border: 1.5px solid var(--pink);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 3px 3px 0 var(--blush);
+  color: var(--raspberry);
+  font-family: var(--display);
+  font-size: 1.9rem;
+  font-style: italic;
+  line-height: 1;
+}
+
+.steps h3,
+.notes h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.steps h3 {
+  margin: 0.55rem 0 0.35rem;
+}
+
+.steps p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.steps p + p {
+  margin-top: 0.5rem;
+}
+
+/* a button or an answer from the poll, shown the way it is worded there */
+.key {
+  display: inline-block;
+  padding: 0 0.55em;
+  border: 1.5px solid var(--petal);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.9em;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.page .textLink {
+  color: var(--raspberry);
+  font-weight: 600;
+  text-decoration: underline dotted var(--pink);
+  text-underline-offset: 4px;
+}
+
+.page .textLink:hover {
+  text-decoration-style: solid;
+}
+
+.notes {
+  padding: 1.5rem 1.6rem 1.7rem;
+  border: 1.5px solid var(--petal);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 7px 7px 0 var(--blush);
+}
+
+.notes ul {
+  display: grid;
+  gap: 0.7rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notes li {
+  display: grid;
+  grid-template-columns: 15px minmax(0, 1fr);
+  gap: 0.65rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.notes li svg {
+  margin-top: 0.3em;
+  color: var(--pink);
+}
+
 /* ---------- 01: the piece ---------- */
 
 .pieceGrid {
@@ -1025,7 +1166,8 @@
 /* ---------- responsive ---------- */
 
 @media (max-width: 860px) {
-  .stage {
+  .stage,
+  .howtoGrid {
     grid-template-columns: 1fr;
   }
 }
@@ -1100,5 +1242,19 @@
 
   .eventLabel {
     letter-spacing: 0.14em;
+  }
+
+  .steps li {
+    --ring: 2.75rem;
+
+    column-gap: 0.9rem;
+  }
+
+  .stepNumber {
+    font-size: 1.6rem;
+  }
+
+  .steps h3 {
+    margin-top: 0.4rem;
   }
 }
