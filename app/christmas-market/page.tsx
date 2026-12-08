@@ -1,7 +1,7 @@
 import { Cormorant_Garamond, Quicksand } from "next/font/google";
 import Link from "next/link";
 import { Mail, Snowflake } from "lucide-react";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Bauble, MaterialDefs, TagSketch, materials } from "./Illustrations";
 import { NecklaceViewer, PieceViewer } from "./NecklaceViewer";
 import { Snowfall, WinterScene } from "./WinterScene";
@@ -64,6 +64,90 @@ const personalisations = [
   },
 ] as const;
 
+const eitherOf = new Intl.ListFormat("en", { type: "disjunction" });
+
+/* A button or an answer in the poll. The text inside is word for word what the poll shows. */
+function Key({ children }: { children: string }) {
+  return <span className={styles.key}>{children}</span>;
+}
+
+/*
+  The how-to for answering a poll, right under the title so a link to #how-to lands on it.
+  Everything inside a Key, and the "Thank you!", is worded exactly as the poll words it: if
+  the poll changes, change it here too.
+*/
+const materialExamples = eitherOf.format(materials.slice(0, 3).map((material) => material.name.toLowerCase()));
+
+const steps: { title: string; body: ReactNode }[] = [
+  {
+    title: "Open your link",
+    body: (
+      <p>
+        No account, no login, nothing to install. The questions are on one side and a 3D preview
+        is on the other. On a phone the preview is at the top and the questions scroll under it.
+      </p>
+    ),
+  },
+  {
+    title: "Choose what you want",
+    body: (
+      <p>
+        Two buttons at the top: <Key>Necklace</Key> or <Key>Collar</Key>. Then choose who it is
+        for, male or female. The questions after that depend on which of the two you picked.
+      </p>
+    ),
+  },
+  {
+    title: "Answer the questions",
+    body: (
+      <>
+        <p>
+          They appear one at a time: answer one and the next shows up. The preview updates as you
+          answer. Drag to turn it, scroll or pinch to zoom.
+        </p>
+        <p>
+          The last questions are about materials, such as {materialExamples}. There is one for
+          each part, and each part can have a different one.
+        </p>
+        <p>
+          Until you send, you can change any answer as often as you like.{" "}
+          <a className={styles.textLink} href="#piece">
+            See everything you can choose
+          </a>
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "Send your answers",
+    body: (
+      <p>
+        When every question is answered, <Key>Send my answers</Key> at the bottom lights up. Press
+        it and it asks once more: <Key>Yes, send them</Key> or <Key>Not yet</Key>. Nothing is sent
+        before you press <Key>Yes, send them</Key>. After that the page says “Thank you!” and
+        lists what was sent.
+      </p>
+    ),
+  },
+];
+
+const goodToKnow: ReactNode[] = [
+  "Each link takes one answer. After sending, it can’t be changed, and opening the link again only says the poll has been answered.",
+  "Keep your link to yourself. It keeps the first answer sent through it, whoever sends it.",
+  "The preview is an estimate, not the final model.",
+  "If the preview doesn’t show, you can still answer the questions and send them.",
+  <>
+    Changing an earlier answer is fine. Some later questions may appear or disappear, for example
+    when going from <Key>Text</Key> to <Key>Both</Key>.
+  </>,
+  <>
+    Long text on a collar can look the same at <Key>Medium</Key> and <Key>Large</Key>: it is never
+    made bigger than fits around the collar.
+  </>,
+  "The exact position, size and thickness are not asked. I set those myself when I make the mod.",
+  "Own fonts and own pictures can’t be used in a poll.",
+];
+
 /*
   The baubles hang in rows of up to six, three on a phone, with the rows kept as even as they
   can be: seven materials hang four and three, not six and one. The bauble that starts a row
@@ -84,6 +168,7 @@ export default function ChristmasMarketPage() {
           <span>Raya at the Christmas Market</span>
         </a>
         <nav className={styles.nav} aria-label="Christmas Market page navigation">
+          <a href="#how-to">How to</a>
           <a href="#piece">The piece</a>
           <a href="#personalise">Text &amp; logo</a>
           <a href="#metal">Metals</a>
@@ -124,6 +209,53 @@ export default function ChristmasMarketPage() {
           </p>
           <div className={styles.divider} aria-hidden="true">
             <Snowflake size={18} />
+          </div>
+        </div>
+      </section>
+
+      <section className={`${styles.section} ${styles.tinted} ${styles.howto}`} id="how-to">
+        <div className={styles.inner}>
+          <div className={styles.sectionHead}>
+            <p className={styles.step}>
+              <span>
+                <Snowflake aria-hidden="true" size={18} />
+              </span>
+              How to
+            </p>
+            <h2>How to answer your poll</h2>
+            <p>
+              You get a link from me. It opens a poll that asks what necklace or collar you would
+              like, and shows it in 3D while you answer. Your answers come to me, and I make the
+              finished mod from them.
+            </p>
+          </div>
+
+          <div className={styles.howtoGrid}>
+            <ol className={styles.steps} role="list">
+              {steps.map(({ title, body }, index) => (
+                <li key={title}>
+                  <span className={styles.stepNumber} aria-hidden="true">
+                    {index + 1}
+                  </span>
+                  <div>
+                    <h3>{title}</h3>
+                    {body}
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <aside className={styles.notes} aria-labelledby="good-to-know">
+              <h3 id="good-to-know">Good to know</h3>
+              <ul>
+                {goodToKnow.map((note, index) => (
+                  <li key={index}>
+                    <Snowflake aria-hidden="true" size={15} />
+                    <span>{note}</span>
+                  </li>
+                ))}
+              </ul>
+            </aside>
           </div>
         </div>
       </section>
