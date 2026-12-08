@@ -678,7 +678,7 @@
   color: var(--pink);
 }
 
-/* ---------- 01: the piece ---------- */
+/* ---------- the piece ---------- */
 
 .pieceGrid {
   display: grid;
@@ -688,6 +688,8 @@
 
 .pieceCard {
   position: relative;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   border: 1.5px solid var(--petal);
   border-radius: 20px;
@@ -722,7 +724,11 @@
   outline-offset: -6px;
 }
 
+/* a column, so the materials line can sit at the bottom of both cards whatever is above it */
 .pieceBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   padding: 1.5rem 1.6rem 1.75rem;
 }
 
@@ -739,35 +745,47 @@
   color: var(--ink-soft);
 }
 
-.pieceBody > .chooseLabel {
-  margin: 1.25rem 0 0.6rem;
-  color: var(--raspberry);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+/* the last line on a card: the parts of the piece that each get a material */
+.pieceBody > .parts {
+  margin-top: auto;
+  padding-top: 1.1rem;
+  border-top: 1.5px dashed var(--petal);
 }
 
-.chooseList {
+.parts strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---------- what the poll asks: each question with the answers it offers ---------- */
+
+.asks {
   display: grid;
-  gap: 0.5rem;
+  gap: 1.1rem;
+  margin: 1.3rem 0 0;
+}
+
+.pieceBody > .asks {
+  margin-bottom: 1.3rem;
+}
+
+/* the question, worded as the poll words it */
+.asks dt {
+  margin-bottom: 0.45rem;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.4rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.asks dd {
   margin: 0;
-  padding: 0;
-  list-style: none;
+  color: var(--ink-soft);
 }
 
-.chooseList li {
-  display: grid;
-  grid-template-columns: 15px minmax(0, 1fr);
-  gap: 0.65rem;
-  align-items: center;
-  font-weight: 600;
-}
-
-.chooseList svg {
-  color: var(--pink);
-}
-
+/* its answers, as pills like the buttons quoted in the how-to */
 .chipList {
   display: flex;
   flex-wrap: wrap;
@@ -778,14 +796,24 @@
 }
 
 .chipList li {
-  padding: 0.2rem 0.7rem;
-  border: 1.5px dashed var(--petal);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.75rem;
+  border: 1.5px solid var(--petal);
   border-radius: 999px;
-  font-size: 0.88rem;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.9rem;
   font-weight: 600;
 }
 
-/* ---------- 02: text & logo, as gift tags ---------- */
+.chipList svg {
+  flex: none;
+  color: var(--pink);
+}
+
+/* ---------- text & symbol, as gift tags ---------- */
 
 .tagGrid {
   display: grid;
@@ -863,6 +891,16 @@
 .tag p {
   margin: 0;
   color: var(--ink-soft);
+}
+
+.tag .asks {
+  margin-top: 1.2rem;
+  padding-top: 1.15rem;
+  border-top: 1.5px dashed var(--petal);
+}
+
+.tag .chipList {
+  justify-content: center;
 }
 
 /* ---------- materials, as baubles ---------- */
