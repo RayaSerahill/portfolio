@@ -1,7 +1,7 @@
 import { Cormorant_Garamond, Quicksand } from "next/font/google";
 import Link from "next/link";
 import { Mail, Snowflake } from "lucide-react";
-import { Bauble, MetalDefs, TagSketch, metals } from "./Illustrations";
+import { Bauble, MaterialDefs, TagSketch, materials } from "./Illustrations";
 import { NecklaceViewer, PieceViewer } from "./NecklaceViewer";
 import { Snowfall, WinterScene } from "./WinterScene";
 import styles from "./market.module.css";
@@ -52,7 +52,7 @@ const personalisations = [
     description: "Just words. A name, a nickname, whatever you want it to say.",
   },
   {
-    kind: "logo",
+    kind: "symbol",
     title: "Logo",
     description: "Just a logo or a symbol, no text needed.",
   },
@@ -66,7 +66,7 @@ const personalisations = [
 export default function ChristmasMarketPage() {
   return (
     <main className={`${styles.page} ${displayFont.variable} ${bodyFont.variable}`} id="top">
-      <MetalDefs />
+      <MaterialDefs />
 
       <header className={styles.topbar}>
         <a className={styles.brand} href="#top" aria-label="Back to the top">
@@ -199,12 +199,12 @@ export default function ChristmasMarketPage() {
 
           <div className={styles.rail} aria-hidden="true" />
           <ul className={styles.baubles}>
-            {metals.map((metal) => (
-              <li className={styles.baubleItem} key={metal.id}>
+            {materials.map((material) => (
+              <li className={styles.baubleItem} key={material.id}>
                 <span className={styles.hang}>
-                  <Bauble metal={metal.id} />
+                  <Bauble material={material} />
                 </span>
-                <span className={styles.baubleName}>{metal.name}</span>
+                <span className={styles.baubleName}>{material.name}</span>
               </li>
             ))}
           </ul>
