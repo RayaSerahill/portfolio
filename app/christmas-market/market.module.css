@@ -1197,8 +1197,14 @@
 
 @media (max-width: 860px) {
   .stage,
-  .howtoGrid {
+  .howtoGrid,
+  .tagGrid {
     grid-template-columns: 1fr;
+  }
+
+  /* the tags hold whole questions now, and three across gets tight well before a phone */
+  .tagGrid {
+    gap: 2.4rem;
   }
 }
 
@@ -1215,13 +1221,8 @@
     transform: none;
   }
 
-  .pieceGrid,
-  .tagGrid {
+  .pieceGrid {
     grid-template-columns: 1fr;
-  }
-
-  .tagGrid {
-    gap: 2.4rem;
   }
 
   .baubles {
