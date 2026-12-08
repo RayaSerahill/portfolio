@@ -3,11 +3,11 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Christmas Market | Raya Serahill",
   description:
-    "Custom necklaces and chokers by Raya Serahill: your text, your logo, or both, in five metal finishes.",
+    "Custom necklaces and collars by Raya Serahill: your text, a symbol, or both, with a material of your own choosing for every part.",
   openGraph: {
     title: "Raya Serahill at the Christmas Market",
     description:
-      "Custom necklaces and chokers with your text, your logo, or both, in five metal finishes.",
+      "Custom necklaces and collars with your text, a symbol, or both, and a material of your own choosing for every part.",
     images: ["https://serahill.net/img/lizzer.png"],
   },
   other: {
