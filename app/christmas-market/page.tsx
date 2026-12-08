@@ -1,6 +1,7 @@
 import { Cormorant_Garamond, Quicksand } from "next/font/google";
 import Link from "next/link";
 import { Mail, Snowflake } from "lucide-react";
+import type { CSSProperties } from "react";
 import { Bauble, MaterialDefs, TagSketch, materials } from "./Illustrations";
 import { NecklaceViewer, PieceViewer } from "./NecklaceViewer";
 import { Snowfall, WinterScene } from "./WinterScene";
@@ -62,6 +63,15 @@ const personalisations = [
     description: "Both of them together on the same piece.",
   },
 ] as const;
+
+/*
+  The baubles hang in rows of up to six, three on a phone, with the rows kept as even as they
+  can be: seven materials hang four and three, not six and one. The bauble that starts a row
+  also draws the rail for it.
+*/
+const evenRows = (most: number) => Math.ceil(materials.length / Math.ceil(materials.length / most)) || 1;
+const perRow = { wide: evenRows(6), narrow: evenRows(3) };
+const baubleRows = { "--wide": perRow.wide, "--narrow": perRow.narrow } as CSSProperties;
 
 export default function ChristmasMarketPage() {
   return (
@@ -197,10 +207,18 @@ export default function ChristmasMarketPage() {
             <p>Silver, black metallic, gold, rose gold, or holographic.</p>
           </div>
 
-          <div className={styles.rail} aria-hidden="true" />
-          <ul className={styles.baubles}>
-            {materials.map((material) => (
-              <li className={styles.baubleItem} key={material.id}>
+          <ul className={styles.baubles} style={baubleRows}>
+            {materials.map((material, index) => (
+              <li
+                className={[
+                  styles.baubleItem,
+                  index % perRow.wide === 0 && styles.railWide,
+                  index % perRow.narrow === 0 && styles.railNarrow,
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+                key={material.id}
+              >
                 <span className={styles.hang}>
                   <Bauble material={material} />
                 </span>
