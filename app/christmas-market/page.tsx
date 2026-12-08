@@ -148,7 +148,7 @@ function Asks({ asks }: { asks: readonly Ask[] }) {
 /* the small label over a section's heading */
 function Eyebrow({ children }: { children: string }) {
   return (
-    <p className={styles.step}>
+    <p className={styles.eyebrow}>
       <span>
         <Snowflake aria-hidden="true" size={18} />
       </span>
