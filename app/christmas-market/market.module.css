@@ -724,45 +724,66 @@
   color: var(--ink-soft);
 }
 
-/* ---------- 03: metals, as baubles ---------- */
+/* ---------- materials, as baubles ---------- */
 
-.rail {
-  height: 8px;
-  border: 1.5px solid var(--petal);
-  border-radius: 999px;
-  background: repeating-linear-gradient(135deg, var(--pink) 0 8px, #fff 8px 16px);
-}
-
+/*
+  The baubles hang in rows: --wide of them per row, --narrow on a phone. The page works both
+  numbers out from how many materials there are, and marks the bauble that starts each row.
+  That bauble draws the rail for its whole row, so every row has one to hang from.
+*/
 .baubles {
+  --per-row: var(--wide, 6);
+  --overhang: clamp(0rem, 2vw, 1.5rem); /* how far a rail reaches past its baubles */
+
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.5rem;
+  grid-template-columns: repeat(var(--per-row), minmax(0, 1fr));
+  row-gap: 2.5rem;
   margin: 0;
-  padding: 0 clamp(0rem, 2vw, 1.5rem);
+  padding: 0 var(--overhang);
   list-style: none;
 }
 
 .baubleItem {
   --drop: 26px;
 
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
+  padding-top: 8px;
 }
 
-.baubleItem:nth-child(2) {
+.baubleItem::before {
+  position: absolute;
+  top: 0;
+  left: calc(var(--overhang) * -1);
+  display: none;
+  width: calc(100% * var(--per-row) + var(--overhang) * 2);
+  height: 8px;
+  border: 1.5px solid var(--petal);
+  border-radius: 999px;
+  background: repeating-linear-gradient(135deg, var(--pink) 0 8px, #fff 8px 16px);
+  content: "";
+}
+
+.railWide::before {
+  display: block;
+}
+
+/* strings of different lengths, so the row does not hang in a straight line */
+.baubleItem:nth-child(5n + 2) {
   --drop: 58px;
 }
 
-.baubleItem:nth-child(3) {
+.baubleItem:nth-child(5n + 3) {
   --drop: 34px;
 }
 
-.baubleItem:nth-child(4) {
+.baubleItem:nth-child(5n + 4) {
   --drop: 66px;
 }
 
-.baubleItem:nth-child(5) {
+.baubleItem:nth-child(5n + 5) {
   --drop: 42px;
 }
 
@@ -1031,6 +1052,23 @@
     gap: 2.4rem;
   }
 
+  .baubles {
+    --per-row: var(--narrow, 3);
+  }
+
+  .railWide::before {
+    display: none;
+  }
+
+  .railNarrow::before {
+    display: block;
+  }
+
+  /* fewer on a row here, so each one can be bigger */
+  .hang svg {
+    width: clamp(62px, 20vw, 104px);
+  }
+
   .footer {
     align-items: flex-start;
     flex-direction: column;
@@ -1062,9 +1100,5 @@
 
   .eventLabel {
     letter-spacing: 0.14em;
-  }
-
-  .baubles {
-    gap: 0.25rem;
   }
 }
