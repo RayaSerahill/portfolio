@@ -491,7 +491,7 @@
   margin-bottom: clamp(1.9rem, 4vw, 2.75rem);
 }
 
-.step {
+.eyebrow {
   display: flex;
   align-items: center;
   margin: 0 0 0.7rem;
@@ -502,19 +502,15 @@
   text-transform: uppercase;
 }
 
-.step span {
+/* a snowflake and a short line in front of the label */
+.eyebrow span {
   display: inline-flex;
   align-items: center;
   margin-right: 0.75rem;
-  font-family: var(--display);
-  font-size: 1.75rem;
-  font-style: italic;
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: 0;
+  color: var(--pink);
 }
 
-.step span::after {
+.eyebrow span::after {
   width: 30px;
   margin-left: 0.75rem;
   border-top: 1.5px solid var(--petal);
@@ -537,7 +533,144 @@
   font-size: 1.05rem;
 }
 
-/* ---------- 01: the piece ---------- */
+/* ---------- how to: answering a poll ---------- */
+
+/* the title above ends in a divider, so the band keeps a little distance from it */
+.howto {
+  margin-top: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.howtoGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  --ring: 3.25rem;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--ring) minmax(0, 1fr);
+  column-gap: 1.25rem;
+  padding-bottom: 1.9rem;
+}
+
+.steps li:last-child {
+  padding-bottom: 0;
+}
+
+/* a thread from each number down to the next one */
+.steps li:not(:last-child)::before {
+  position: absolute;
+  top: var(--ring);
+  bottom: 0;
+  left: calc(var(--ring) / 2);
+  border-left: 1.5px dashed var(--petal);
+  content: "";
+}
+
+.stepNumber {
+  display: grid;
+  width: var(--ring);
+  height: var(--ring);
+  place-items: center;
+  border: 1.5px solid var(--pink);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 3px 3px 0 var(--blush);
+  color: var(--raspberry);
+  font-family: var(--display);
+  font-size: 1.9rem;
+  font-style: italic;
+  line-height: 1;
+}
+
+.steps h3,
+.notes h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.steps h3 {
+  margin: 0.55rem 0 0.35rem;
+}
+
+.steps p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.steps p + p {
+  margin-top: 0.5rem;
+}
+
+/* a button or an answer from the poll, shown the way it is worded there */
+.key {
+  display: inline-block;
+  padding: 0 0.55em;
+  border: 1.5px solid var(--petal);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.9em;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.page .textLink {
+  color: var(--raspberry);
+  font-weight: 600;
+  text-decoration: underline dotted var(--pink);
+  text-underline-offset: 4px;
+}
+
+.page .textLink:hover {
+  text-decoration-style: solid;
+}
+
+.notes {
+  padding: 1.5rem 1.6rem 1.7rem;
+  border: 1.5px solid var(--petal);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 7px 7px 0 var(--blush);
+}
+
+.notes ul {
+  display: grid;
+  gap: 0.7rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notes li {
+  display: grid;
+  grid-template-columns: 15px minmax(0, 1fr);
+  gap: 0.65rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.notes li svg {
+  margin-top: 0.3em;
+  color: var(--pink);
+}
+
+/* ---------- the piece ---------- */
 
 .pieceGrid {
   display: grid;
@@ -547,6 +680,8 @@
 
 .pieceCard {
   position: relative;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   border: 1.5px solid var(--petal);
   border-radius: 20px;
@@ -581,7 +716,11 @@
   outline-offset: -6px;
 }
 
+/* a column, so the materials line can sit at the bottom of both cards whatever is above it */
 .pieceBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   padding: 1.5rem 1.6rem 1.75rem;
 }
 
@@ -598,35 +737,47 @@
   color: var(--ink-soft);
 }
 
-.pieceBody > .chooseLabel {
-  margin: 1.25rem 0 0.6rem;
-  color: var(--raspberry);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+/* the last line on a card: the parts of the piece that each get a material */
+.pieceBody > .parts {
+  margin-top: auto;
+  padding-top: 1.1rem;
+  border-top: 1.5px dashed var(--petal);
 }
 
-.chooseList {
+.parts strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---------- what the poll asks: each question with the answers it offers ---------- */
+
+.asks {
   display: grid;
-  gap: 0.5rem;
+  gap: 1.1rem;
+  margin: 1.3rem 0 0;
+}
+
+.pieceBody > .asks {
+  margin-bottom: 1.3rem;
+}
+
+/* the question, worded as the poll words it */
+.asks dt {
+  margin-bottom: 0.45rem;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.4rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.asks dd {
   margin: 0;
-  padding: 0;
-  list-style: none;
+  color: var(--ink-soft);
 }
 
-.chooseList li {
-  display: grid;
-  grid-template-columns: 15px minmax(0, 1fr);
-  gap: 0.65rem;
-  align-items: center;
-  font-weight: 600;
-}
-
-.chooseList svg {
-  color: var(--pink);
-}
-
+/* its answers, as pills like the buttons quoted in the how-to */
 .chipList {
   display: flex;
   flex-wrap: wrap;
@@ -637,14 +788,24 @@
 }
 
 .chipList li {
-  padding: 0.2rem 0.7rem;
-  border: 1.5px dashed var(--petal);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.75rem;
+  border: 1.5px solid var(--petal);
   border-radius: 999px;
-  font-size: 0.88rem;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.9rem;
   font-weight: 600;
 }
 
-/* ---------- 02: text & logo, as gift tags ---------- */
+.chipList svg {
+  flex: none;
+  color: var(--pink);
+}
+
+/* ---------- text & symbol, as gift tags ---------- */
 
 .tagGrid {
   display: grid;
@@ -724,45 +885,76 @@
   color: var(--ink-soft);
 }
 
-/* ---------- 03: metals, as baubles ---------- */
-
-.rail {
-  height: 8px;
-  border: 1.5px solid var(--petal);
-  border-radius: 999px;
-  background: repeating-linear-gradient(135deg, var(--pink) 0 8px, #fff 8px 16px);
+.tag .asks {
+  margin-top: 1.2rem;
+  padding-top: 1.15rem;
+  border-top: 1.5px dashed var(--petal);
 }
 
+.tag .chipList {
+  justify-content: center;
+}
+
+/* ---------- materials, as baubles ---------- */
+
+/*
+  The baubles hang in rows: --wide of them per row, --narrow on a phone. The page works both
+  numbers out from how many materials there are, and marks the bauble that starts each row.
+  That bauble draws the rail for its whole row, so every row has one to hang from.
+*/
 .baubles {
+  --per-row: var(--wide, 6);
+  --overhang: clamp(0rem, 2vw, 1.5rem); /* how far a rail reaches past its baubles */
+
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.5rem;
+  grid-template-columns: repeat(var(--per-row), minmax(0, 1fr));
+  row-gap: 2.5rem;
   margin: 0;
-  padding: 0 clamp(0rem, 2vw, 1.5rem);
+  padding: 0 var(--overhang);
   list-style: none;
 }
 
 .baubleItem {
   --drop: 26px;
 
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
+  padding-top: 8px;
 }
 
-.baubleItem:nth-child(2) {
+.baubleItem::before {
+  position: absolute;
+  top: 0;
+  left: calc(var(--overhang) * -1);
+  display: none;
+  width: calc(100% * var(--per-row) + var(--overhang) * 2);
+  height: 8px;
+  border: 1.5px solid var(--petal);
+  border-radius: 999px;
+  background: repeating-linear-gradient(135deg, var(--pink) 0 8px, #fff 8px 16px);
+  content: "";
+}
+
+.railWide::before {
+  display: block;
+}
+
+/* strings of different lengths, so the row does not hang in a straight line */
+.baubleItem:nth-child(5n + 2) {
   --drop: 58px;
 }
 
-.baubleItem:nth-child(3) {
+.baubleItem:nth-child(5n + 3) {
   --drop: 34px;
 }
 
-.baubleItem:nth-child(4) {
+.baubleItem:nth-child(5n + 4) {
   --drop: 66px;
 }
 
-.baubleItem:nth-child(5) {
+.baubleItem:nth-child(5n + 5) {
   --drop: 42px;
 }
 
@@ -1004,8 +1196,15 @@
 /* ---------- responsive ---------- */
 
 @media (max-width: 860px) {
-  .stage {
+  .stage,
+  .howtoGrid,
+  .tagGrid {
     grid-template-columns: 1fr;
+  }
+
+  /* the tags hold whole questions now, and three across gets tight well before a phone */
+  .tagGrid {
+    gap: 2.4rem;
   }
 }
 
@@ -1022,13 +1221,25 @@
     transform: none;
   }
 
-  .pieceGrid,
-  .tagGrid {
+  .pieceGrid {
     grid-template-columns: 1fr;
   }
 
-  .tagGrid {
-    gap: 2.4rem;
+  .baubles {
+    --per-row: var(--narrow, 3);
+  }
+
+  .railWide::before {
+    display: none;
+  }
+
+  .railNarrow::before {
+    display: block;
+  }
+
+  /* fewer on a row here, so each one can be bigger */
+  .hang svg {
+    width: clamp(62px, 20vw, 104px);
   }
 
   .footer {
@@ -1064,7 +1275,17 @@
     letter-spacing: 0.14em;
   }
 
-  .baubles {
-    gap: 0.25rem;
+  .steps li {
+    --ring: 2.75rem;
+
+    column-gap: 0.9rem;
+  }
+
+  .stepNumber {
+    font-size: 1.6rem;
+  }
+
+  .steps h3 {
+    margin-top: 0.4rem;
   }
 }
